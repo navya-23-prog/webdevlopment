@@ -1,0 +1,631 @@
+/* ==========================================================
+   Riverbend Community Hospital - Shared Stylesheet
+   Concepts: Flexbox, Grid, positioning, backgrounds, borders,
+   typography, forms, spacing and media queries.
+   ========================================================== */
+/* ---------- 1. Design tokens (colors, fonts, spacing) ---------- */
+:root {
+  --primary: #0b6e74;        /* hospital teal */
+  --primary-dark: #12313a;   /* deep slate for text & footer */
+  --surface: #eef5f5;        /* soft section background */
+  --white: #ffffff;
+  --emergency: #c0392b;      /* emergency red */
+  --text: #12313a;
+  --muted: #4d6670;
+  --border: #d3e2e3;
+  --font-heading: "Manrope", "Segoe UI", Arial, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --radius: 10px;
+  --shadow: 0 6px 20px rgba(18, 49, 58, 0.08);
+  --max-width: 1140px;
+}
+/* ---------- 2. Reset & base typography ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  background-color: var(--white);
+}
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--white);
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  color: var(--primary-dark);
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p { color: var(--muted); text-wrap: pretty; }
+img { max-width: 100%; display: block; }
+a { color: var(--primary); }
+ul { list-style: none; }
+.sr-only {
+position: absolute;
+width: 1px;
+height: 1px;
+overflow: hidden;
+clip: rect(0 0 0 0);
+white-space: nowrap;
+}
+.skip-link {
+position: absolute;
+top: -100px;
+left: 1rem;
+z-index: 100;
+padding: 0.6rem 1rem;
+background: var(--primary-dark);
+color: var(--white);
+border-radius: 0 0 var(--radius) var(--radius);
+}
+.skip-link:focus { top: 0; }
+:focus-visible {
+outline: 3px solid var(--primary);
+outline-offset: 3px;
+}
+/* ---------- 3. Layout helpers ---------- */
+.container {
+width: 100%;
+max-width: var(--max-width);
+margin: 0 auto;
+padding: 0 1.25rem;
+}
+.section { padding: 4.5rem 0; }
+.section-alt { background-color: var(--surface); }
+.section-head {
+max-width: 680px;
+margin-bottom: 2.5rem;
+}
+.section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+.section-head p { margin-top: 0.75rem; }
+.eyebrow {
+display: inline-block;
+margin-bottom: 0.6rem;
+font-family: var(--font-heading);
+font-size: 0.8rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(--primary);
+}
+/* ---------- 4. Buttons ---------- */
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+padding: 0.8rem 1.5rem;
+font-family: var(--font-heading);
+font-size: 0.95rem;
+font-weight: 700;
+text-decoration: none;
+border: 2px solid var(--primary);
+border-radius: 999px;
+cursor: pointer;
+transition: background-color 0.2s, color 0.2s;
+}
+.btn-primary { background-color: var(--primary); color: var(--white); }
+.btn-primary:hover { background-color: var(--primary-dark); border-color: var(--primary-dark); }
+.btn-outline { background-color: transparent; color: var(--primary); }
+.btn-outline:hover { background-color: var(--primary); color: var(--white); }
+.btn-light { background-color: var(--white); color: var(--primary-dark); border-color: var(--white); }
+.btn-light:hover { background-color: transparent; color: var(--white); }
+.btn-group { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+/* ---------- 5. Emergency top bar ---------- */
+.emergency-bar {
+background-color: var(--emergency);
+color: var(--white);
+font-size: 0.9rem;
+}
+.emergency-bar .container {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 0.25rem 1.5rem;
+padding-top: 0.45rem;
+padding-bottom: 0.45rem;
+}
+.emergency-bar a { color: var(--white); font-weight: 700; }
+/* ---------- 6. Header & navigation (sticky + CSS-only menu) ---------- */
+.site-header {
+position: sticky;
+top: 0;
+z-index: 50;
+background-color: var(--white);
+border-bottom: 1px solid var(--border);
+}
+.nav-wrap {
+position: relative;
+display: flex;
+align-items: center;
+justify-content: space-between;
+min-height: 74px;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 0.7rem;
+text-decoration: none;
+}
+/* Logo: a medical cross drawn with CSS positioning */
+.logo {
+position: relative;
+width: 44px;
+height: 44px;
+flex-shrink: 0;
+background-color: var(--primary);
+border-radius: 12px;
+}
+.logo::before,
+.logo::after {
+content: "";
+position: absolute;
+top: 50%;
+left: 50%;
+background-color: var(--white);
+border-radius: 2px;
+transform: translate(-50%, -50%);
+}
+.logo::before { width: 24px; height: 8px; }
+.logo::after { width: 8px; height: 24px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-text strong {
+font-family: var(--font-heading);
+font-size: 1.25rem;
+font-weight: 800;
+color: var(--primary-dark);
+}
+.brand-text small { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; }
+.nav-links { display: flex; align-items: center; gap: 0.25rem; }
+.nav-links a {
+display: block;
+padding: 0.5rem 0.85rem;
+font-family: var(--font-heading);
+font-size: 0.95rem;
+font-weight: 600;
+color: var(--primary-dark);
+text-decoration: none;
+border-radius: 999px;
+}
+.nav-links a:hover { background-color: var(--surface); }
+.nav-links a[aria-current="page"] { background-color: var(--primary); color: var(--white); }
+/* Hamburger: hidden checkbox controls the menu on small screens */
+.nav-toggle {
+position: absolute;
+opacity: 0;
+width: 1px;
+height: 1px;
+}
+.nav-toggle-label {
+display: none;
+width: 44px;
+height: 44px;
+align-items: center;
+justify-content: center;
+border: 1px solid var(--border);
+border-radius: var(--radius);
+cursor: pointer;
+}
+.nav-toggle:focus-visible + .nav-toggle-label { outline: 3px solid var(--primary); outline-offset: 2px; }
+.bars,
+.bars::before,
+.bars::after {
+position: relative;
+display: block;
+width: 20px;
+height: 2px;
+background-color: var(--primary-dark);
+}
+.bars::before,
+.bars::after { content: ""; position: absolute; left: 0; }
+.bars::before { top: -6px; }
+.bars::after { top: 6px; }
+/* ---------- 7. Page banner (inner pages) ---------- */
+.page-banner {
+background-color: var(--primary-dark);
+padding: 3.5rem 0;
+}
+.page-banner h1 { color: var(--white); }
+.page-banner p { color: #c9dcdf; max-width: 620px; margin-top: 0.75rem; }
+.breadcrumb { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; font-size: 0.9rem; color: #c9dcdf; }
+.breadcrumb a { color: var(--white); }
+/* ---------- 8. Home hero ---------- */
+.hero { padding: 4rem 0; background-color: var(--surface); }
+.hero-grid {
+display: grid;
+grid-template-columns: 1.05fr 1fr;
+align-items: center;
+gap: 3rem;
+}
+.hero p.lead { margin-top: 1rem; font-size: 1.15rem; }
+.hero-media { position: relative; }
+.hero-media img {
+width: 100%;
+aspect-ratio: 4 / 3;
+object-fit: cover;
+border-radius: 18px;
+}
+/* Floating badge using absolute positioning */
+.hero-badge {
+position: absolute;
+left: -1.25rem;
+bottom: -1.25rem;
+display: flex;
+flex-direction: column;
+padding: 1rem 1.25rem;
+background-color: var(--white);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+box-shadow: var(--shadow);
+}
+.hero-badge strong { font-family: var(--font-heading); color: var(--emergency); font-size: 1.1rem; }
+.hero-badge span { font-size: 0.9rem; color: var(--muted); }
+/* ---------- 9. Generic card grids ---------- */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.card {
+display: flex;
+flex-direction: column;
+gap: 0.6rem;
+padding: 1.75rem;
+background-color: var(--white);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+}
+.card a.card-link { margin-top: auto; font-weight: 700; text-decoration: none; }
+.card a.card-link:hover { text-decoration: underline; }
+/* Department cards with a coloured code badge */
+.dept-code {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 52px;
+height: 52px;
+margin-bottom: 0.4rem;
+font-family: var(--font-heading);
+font-size: 0.85rem;
+font-weight: 800;
+color: var(--primary);
+background-color: var(--surface);
+border: 2px solid var(--primary);
+border-radius: 50%;
+}
+/* ---------- 10. Two-column split (image/text) ---------- */
+.split {
+display: grid;
+grid-template-columns: 1fr 1fr;
+align-items: center;
+gap: 3rem;
+}
+.split img { border-radius: 18px; aspect-ratio: 4 / 3; object-fit: cover; }
+.split p + p { margin-top: 1rem; }
+.check-list { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.25rem; }
+.check-list li { position: relative; padding-left: 1.75rem; color: var(--text); }
+.check-list li::before {
+content: "";
+position: absolute;
+left: 0;
+top: 0.45rem;
+width: 12px;
+height: 7px;
+border-left: 3px solid var(--primary);
+border-bottom: 3px solid var(--primary);
+transform: rotate(-45deg);
+}
+/* ---------- 11. Facts strip ---------- */
+.facts {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+gap: 1.5rem;
+padding: 2rem;
+background-color: var(--white);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+}
+.fact { display: flex; flex-direction: column; flex: 1 1 180px; }
+.fact strong { font-family: var(--font-heading); font-size: 1.9rem; font-weight: 800; color: var(--primary); 
+}
+.fact span { color: var(--muted); }
+/* ---------- 12. Timeline (About page) ---------- */
+.timeline { position: relative; max-width: 760px; margin: 0 auto; padding-left: 2rem; }
+.timeline::before {
+content: "";
+position: absolute;
+left: 7px;
+top: 0.5rem;
+bottom: 0.5rem;
+width: 2px;
+background-color: var(--border);
+}
+.timeline-item { position: relative; padding-bottom: 2rem; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-item::before {
+content: "";
+position: absolute;
+left: -2rem;
+top: 0.35rem;
+width: 16px;
+height: 16px;
+background-color: var(--white);
+border: 3px solid var(--primary);
+border-radius: 50%;
+}
+.timeline-item .year { font-family: var(--font-heading); font-weight: 800; color: var(--primary); }
+/* ---------- 13. Services list ---------- */
+.service-card { position: relative; overflow: hidden; }
+.service-card .tag {
+position: absolute;
+top: 1rem;
+right: 1rem;
+padding: 0.2rem 0.6rem;
+font-size: 0.75rem;
+font-weight: 700;
+color: var(--emergency);
+border: 1px solid var(--emergency);
+border-radius: 999px;
+}
+/* Detailed department rows */
+.dept-detail {
+display: grid;
+grid-template-columns: 220px 1fr;
+gap: 2rem;
+padding: 2rem;
+background-color: var(--white);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+}
+.dept-detail + .dept-detail { margin-top: 1.25rem; }
+.dept-detail aside { display: flex; flex-direction: column; gap: 0.4rem; }
+.dept-detail aside p { font-size: 0.95rem; }
+.dept-photo {
+width: 100%;
+aspect-ratio: 4 / 3;
+object-fit: cover;
+border-radius: calc(var(--radius) - 4px);
+border: 1px solid var(--border);
+margin-bottom: 0.6rem;
+}
+.dept-detail ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem 1.5rem; margin-top: 
+1rem; }
+.dept-detail li { position: relative; padding-left: 1rem; color: var(--text); }
+.dept-detail li::before {
+content: "";
+position: absolute;
+left: 0;
+top: 0.65rem;
+width: 6px;
+height: 6px;
+background-color: var(--primary);
+border-radius: 50%;
+}
+/* ---------- 14. Doctor profiles ---------- */
+.doctor-card {
+display: flex;
+flex-direction: column;
+background-color: var(--white);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+overflow: hidden;
+}
+.doctor-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background-color: var(--surface); }
+.doctor-body { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.25rem 1.25rem 1.5rem; flex: 
+1; }
+.doctor-body .specialty {
+align-self: flex-start;
+padding: 0.15rem 0.65rem;
+font-size: 0.8rem;
+font-weight: 700;
+color: var(--primary);
+background-color: var(--surface);
+border-radius: 999px;
+}
+.doctor-body dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; margin-top: 0.5rem; 
+font-size: 0.95rem; }
+.doctor-body dt { font-weight: 700; color: var(--text); }
+.doctor-body dd { color: var(--muted); }
+.doctor-body .btn { margin-top: auto; }
+.doctor-body .btn-wrap { margin-top: auto; padding-top: 1rem; }
+/* ---------- 15. Steps (Appointment procedure) ---------- */
+.steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; counter
+reset: step; }
+.step {
+position: relative;
+padding: 3.25rem 1.25rem 1.5rem;
+background-color: var(--white);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+counter-increment: step;
+}
+.step::before {
+content: counter(step);
+position: absolute;
+top: 1rem;
+left: 1.25rem;
+display: flex;
+align-items: center;
+justify-content: center;
+width: 32px;
+height: 32px;
+font-family: var(--font-heading);
+font-weight: 800;
+color: var(--white);
+background-color: var(--primary);
+border-radius: 50%;
+}
+/* ---------- 16. Forms ---------- */
+.form-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: start; }
+.form-card {
+padding: 2rem;
+background-color: var(--white);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+box-shadow: var(--shadow);
+}
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 1.5rem; }
+.form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-field.full { grid-column: 1 / -1; }
+fieldset { border: none; }
+legend { margin-bottom: 0.4rem; }
+label,
+legend { font-family: var(--font-heading); font-size: 0.9rem; font-weight: 700; color: var(--text); }
+label .req { color: var(--emergency); }
+input,
+select,
+textarea {
+width: 100%;
+padding: 0.75rem 0.9rem;
+font-family: var(--font-body);
+font-size: 1rem;
+color: var(--text);
+background-color: var(--white);
+border: 1.5px solid var(--border);
+border-radius: 8px;
+}
+textarea { min-height: 120px; resize: vertical; }
+input:focus,
+select:focus,
+textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(11, 110, 116, 
+0.18); }
+/* Shown only after the user has interacted with an invalid field */
+input:user-invalid,
+select:user-invalid { border-color: var(--emergency); }
+.hint { font-size: 0.85rem; color: var(--muted); }
+.radio-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+.radio-row label { display: flex; align-items: center; gap: 0.4rem; font-weight: 600; }
+.radio-row input { width: auto; accent-color: var(--primary); }
+.form-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+/* ---------- 17. Info / contact panels ---------- */
+.info-panel {
+display: flex;
+flex-direction: column;
+gap: 1rem;
+padding: 1.75rem;
+background-color: var(--surface);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+}
+.info-panel h3 { margin-bottom: 0.25rem; }
+.emergency-box {
+padding: 1.75rem;
+color: var(--white);
+background-color: var(--emergency);
+border-radius: var(--radius);
+}
+.emergency-box h2,
+.emergency-box h3 { color: var(--white); }
+.emergency-box p { color: #fbe3e0; margin-top: 0.5rem; }
+.emergency-box .big-number {
+display: inline-block;
+margin-top: 0.75rem;
+font-family: var(--font-heading);
+font-size: 1.8rem;
+font-weight: 800;
+color: var(--white);
+text-decoration: none;
+}
+.hours-table { width: 100%; border-collapse: collapse; }
+.hours-table th,
+.hours-table td { padding: 0.7rem 0; text-align: left; border-bottom: 1px solid var(--border); }
+.hours-table th { font-family: var(--font-heading); font-weight: 700; color: var(--text); }
+.hours-table td { color: var(--muted); text-align: right; }
+.hours-table tr:last-child th,
+.hours-table tr:last-child td { border-bottom: none; }
+.contact-list { display: flex; flex-direction: column; gap: 1rem; }
+.contact-list li { display: flex; flex-direction: column; }
+.contact-list .label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: 
+uppercase; color: var(--primary); }
+.contact-list a,
+.contact-list span.value { color: var(--text); font-weight: 600; text-decoration: none; }
+/* ---------- 18. CTA band ---------- */
+.cta-band { background-color: var(--primary); padding: 3.5rem 0; }
+.cta-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 
+1.5rem; }
+.cta-inner h2 { color: var(--white); }
+.cta-inner p { color: #d4ecec; margin-top: 0.5rem; }
+/* ---------- 19. Footer ---------- */
+.site-footer { background-color: var(--primary-dark); color: #c9dcdf; padding-top: 3.5rem; }
+.footer-grid {
+display: grid;
+grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+gap: 2rem;
+padding-bottom: 2.5rem;
+}
+.site-footer h3 { color: var(--white); font-size: 1rem; margin-bottom: 0.9rem; }
+.site-footer p { color: #c9dcdf; font-size: 0.95rem; }
+.site-footer .brand-text strong { color: var(--white); }
+.site-footer .brand-text small { color: #c9dcdf; }
+.site-footer .brand { margin-bottom: 1rem; }
+.footer-links { display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.95rem; }
+.footer-links a { color: #c9dcdf; text-decoration: none; }
+.footer-links a:hover { color: var(--white); text-decoration: underline; }
+.footer-emergency { color: var(--white); font-weight: 700; }
+.footer-bottom {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+gap: 0.5rem;
+padding: 1.25rem 0;
+font-size: 0.85rem;
+border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+/* ---------- 20. Media queries (responsive design) ---------- */
+@media (max-width: 1000px) {
+.grid-4 { grid-template-columns: repeat(2, 1fr); }
+.steps { grid-template-columns: repeat(2, 1fr); }
+.footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+/* Collapse nav into a CSS-only dropdown */
+.nav-toggle-label { display: flex; }
+.site-header nav {
+position: absolute;
+top: 100%;
+left: 0;
+right: 0;
+display: none;
+background-color: var(--white);
+border-bottom: 1px solid var(--border);
+box-shadow: var(--shadow);
+}
+.nav-toggle:checked ~ nav { display: block; }
+.nav-links { flex-direction: column; align-items: stretch; gap: 0.25rem; padding: 1rem 1.25rem; }
+.nav-links a { border-radius: 8px; }
+.hero-grid,
+.split,
+.form-layout { grid-template-columns: 1fr; }
+.hero-badge { left: 1rem; bottom: -1rem; }
+.grid-3 { grid-template-columns: repeat(2, 1fr); }
+.dept-detail { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (max-width: 560px) {
+.section { padding: 3.25rem 0; }
+.grid-2,
+.grid-3,
+.grid-4,
+.steps,
+.form-grid,
+.footer-grid { grid-template-columns: 1fr; }
+.dept-detail ul { grid-template-columns: 1fr; }
+.form-card { padding: 1.25rem; }
+.brand-text small { display: none; }
+}
+/* ===== Single-page layout ===== */
+html { scroll-behavior: smooth; }
+.page-section { scroll-margin-top: 80px; }
+.page-title {
+font-size: clamp(2rem, 4vw, 3rem);
+line-height: 1.15;
+margin: 0.5rem 0 0.75rem;
+}
